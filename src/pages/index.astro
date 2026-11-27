@@ -1,0 +1,1179 @@
+
+---
+const email = "lakehalmohamed251@gmail.com";
+
+const projects = [
+  {
+    number: "01",
+    category: "SYSTEM ADMINISTRATION",
+    title: "Active Directory & GPO",
+    description:
+      "Étude et administration d'un environnement Windows Server : gestion des utilisateurs, groupes, unités d'organisation et stratégies de groupe pour renforcer la sécurité du domaine.",
+    tags: ["Windows Server 2019", "Active Directory", "GPO", "LAPS"],
+  },
+  {
+    number: "02",
+    category: "NETWORK SECURITY",
+    title: "OPNsense Firewall",
+    description:
+      "Découverte et configuration d'un pare-feu OPNsense : interfaces réseau, connexion PPPoE, règles de filtrage et gestion des accès dans un environnement de laboratoire.",
+    tags: ["OPNsense", "Firewall", "PPPoE", "Networking"],
+  },
+  {
+    number: "03",
+    category: "IT MANAGEMENT",
+    title: "GLPI IT Management",
+    description:
+      "Installation et configuration de GLPI pour la gestion du parc informatique, l'inventaire des équipements et le suivi des demandes de support.",
+    tags: ["GLPI 10", "ITSM", "LDAP", "Helpdesk"],
+  },
+  {
+    number: "04",
+    category: "VIRTUALIZATION · INFRASTRUCTURE",
+    title: "VMware ESXi 6.7",
+    description:
+      "Découverte et administration d'un environnement de virtualisation VMware ESXi 6.7 : gestion des machines virtuelles, ressources matérielles, stockage et réseau virtuel.",
+    tags: ["VMware ESXi 6.7", "Virtualization", "VMs", "Networking"],
+  },
+];
+
+const articles = [
+  {
+    category: "SYSTEM ADMINISTRATION",
+    date: "ADMINISTRATION WINDOWS",
+    title: "Audit Active Directory et stratégies GPO",
+    description:
+      "Analyse de l'organisation Active Directory, des stratégies de groupe et des mécanismes de sécurité d'un domaine Windows.",
+    number: "01",
+  },
+  {
+    category: "VIRTUALIZATION",
+    date: "VMWARE ESXi 6.7",
+    title: "Découverte de VMware ESXi 6.7",
+    description:
+      "Présentation de la plateforme VMware ESXi 6.7, découverte de l'hyperviseur et administration des machines virtuelles dans un environnement de laboratoire.",
+    number: "02",
+  },
+  {
+    category: "NETWORK SECURITY",
+    date: "CONFIGURATION RÉSEAU",
+    title: "Configuration et découverte d'OPNsense",
+    description:
+      "Étude des interfaces réseau, du routage et des règles de filtrage dans un environnement de laboratoire.",
+    number: "03",
+  },
+];
+
+const skills = [
+  { name: "Windows Server", level: "Administration système" },
+  { name: "Active Directory", level: "Gestion des identités" },
+  { name: "Group Policy (GPO)", level: "Sécurité et configuration" },
+  { name: "OPNsense", level: "Sécurité réseau" },
+  { name: "GLPI", level: "Gestion du parc informatique" },
+  { name: "VMware ESXi 6.7", level: "Virtualisation et gestion des VM" },
+  { name: "Linux / Kali Linux", level: "Administration et laboratoire" },
+  { name: "Cisco Packet Tracer", level: "Réseaux informatiques" },
+];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio professionnel de Mohamed Lakehal, ingénieur infrastructure spécialisé en administration systèmes, réseaux et cybersécurité."
+    />
+    <meta name="theme-color" content="#080b10" />
+    <title>Mohamed Lakehal | Ingénieur Infrastructure</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container nav-container">
+        <a href="#home" class="logo" aria-label="Accueil">
+          <span class="logo-mark">ML</span>
+          <span class="logo-name">Mohamed<span>.</span></span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="navigation" id="navigation">
+          <a href="#about">À propos</a>
+          <a href="#skills">Compétences</a>
+          <a href="#projects">Projets</a>
+          <a href="#blog">Blog</a>
+          <a href="#contact" class="nav-contact">Contact <span>↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="availability">
+              <span class="status-dot"></span>
+              INFRASTRUCTURE · NETWORKS · SECURITY
+            </div>
+
+            <p class="eyebrow">BONJOUR, JE SUIS</p>
+
+            <h1>
+              Mohamed<br />
+              <span>Lakehal.</span>
+            </h1>
+
+            <h2>Ingénieur Infrastructure</h2>
+
+            <p class="hero-description">
+              Passionné par les systèmes informatiques, les réseaux et la
+              cybersécurité. Je m'intéresse à la conception, l'administration
+              et la sécurisation des infrastructures IT.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="button button-primary">
+                Découvrir mes projets <span>↗</span>
+              </a>
+              <a href="#contact" class="button button-secondary">
+                Me contacter
+              </a>
+            </div>
+
+            <div class="hero-socials">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+                LinkedIn ↗
+              </a>
+              <span class="social-separator">/</span>
+              <a href="https://github.com/" target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="visual-grid"></div>
+            <div class="visual-card">
+              <div class="visual-top">
+                <span>PROFILE / 001</span>
+                <span class="visual-dot"></span>
+              </div>
+
+              <div class="monogram">ML</div>
+
+              <div class="visual-bottom">
+                <div>
+                  <span class="visual-label">SPECIALIZATION</span>
+                  <strong>IT Infrastructure</strong>
+                </div>
+                <div>
+                  <span class="visual-label">FOCUS</span>
+                  <strong>Systems & Security</strong>
+                </div>
+              </div>
+            </div>
+            <div class="floating-tag tag-one">SYS_ADMIN</div>
+            <div class="floating-tag tag-two">NETWORK_SEC</div>
+            <div class="floating-tag tag-three">VIRTUALIZATION</div>
+          </div>
+        </div>
+
+        <div class="container hero-footer">
+          <span>PORTFOLIO PERSONNEL</span>
+          <span>ALGÉRIE</span>
+          <a href="#about">DÉFILER POUR EXPLORER ↓</a>
+        </div>
+      </section>
+
+      <section class="section about-section" id="about">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-number">01 / À PROPOS</span>
+            <h2>Construire, administrer<br />et <span>sécuriser.</span></h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-intro">
+              <p class="large-text">
+                Je suis <strong>Mohamed Lakehal</strong>, ingénieur
+                infrastructure, intéressé par les technologies qui assurent
+                le fonctionnement et la sécurité des systèmes informatiques.
+              </p>
+            </div>
+
+            <div class="about-details">
+              <p>
+                Mon intérêt professionnel se concentre sur l'administration
+                des systèmes Windows et Linux, les infrastructures réseau,
+                la virtualisation et les solutions de sécurité.
+              </p>
+              <p>
+                À travers mes expériences pratiques et mes environnements de
+                laboratoire, je développe mes compétences techniques et
+                j'approfondis ma compréhension des infrastructures IT.
+              </p>
+              <a href="#contact" class="text-link">Échanger avec moi <span>↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section skills-section" id="skills">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-number">02 / COMPÉTENCES</span>
+            <h2>Technologies & <span>expertise.</span></h2>
+            <p class="section-description">
+              Les technologies et outils que j'explore et utilise dans mes
+              activités d'administration et mes travaux pratiques.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            {skills.map((skill, index) => (
+              <article class="skill-card">
+                <span class="skill-index">0{index + 1}</span>
+                <h3>{skill.name}</h3>
+                <p>{skill.level}</p>
+                <span class="skill-arrow">↗</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects-section" id="projects">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-number">03 / PROJETS</span>
+            <h2>Travaux & <span>réalisations.</span></h2>
+            <p class="section-description">
+              Une sélection de projets pratiques et de travaux techniques
+              autour des systèmes, des réseaux et de l'infrastructure.
+            </p>
+          </div>
+
+          <div class="projects-list">
+            {projects.map((project) => (
+              <article class="project-card">
+                <div class="project-number">{project.number}</div>
+                <div class="project-content">
+                  <span class="project-category">{project.category}</span>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div class="tags">
+                    {project.tags.map((tag) => <span>{tag}</span>)}
+                  </div>
+                </div>
+                <div class="project-icon">↗</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section blog-section" id="blog">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-number">04 / BLOG</span>
+            <h2>Notes & <span>documentation.</span></h2>
+            <p class="section-description">
+              Des sujets techniques, des découvertes et des comptes rendus
+              issus de mes travaux pratiques.
+            </p>
+          </div>
+
+          <div class="articles-grid">
+            {articles.map((article) => (
+              <article class="article-card">
+                <div class="article-meta">
+                  <span>{article.category}</span>
+                  <span>{article.date}</span>
+                </div>
+                <div class="article-number">{article.number}</div>
+                <h3>{article.title}</h3>
+                <p>{article.description}</p>
+                <span class="article-link">ARTICLE / DOCUMENTATION</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-card">
+            <span class="section-number">05 / CONTACT</span>
+            <h2>Un projet ou une<br />opportunité ? <span>Parlons-en.</span></h2>
+            <p>
+              Je suis disponible pour échanger autour des infrastructures
+              informatiques, des réseaux et de la cybersécurité.
+            </p>
+
+            <div class="contact-actions">
+              <a href={`mailto:${email}`} class="button button-primary">
+                M'envoyer un email ↗
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" class="button button-secondary">
+                LinkedIn ↗
+              </a>
+            </div>
+
+            <p class="email-display">
+              <a href={`mailto:${email}`}>{email}</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <a href="#home" class="logo">
+          <span class="logo-mark">ML</span>
+          <span class="logo-name">Mohamed<span>.</span></span>
+        </a>
+        <p>© {new Date().getFullYear()} Mohamed Lakehal. Tous droits réservés.</p>
+        <a href="#home">RETOUR EN HAUT ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector("#menu-toggle");
+      const navigation = document.querySelector("#navigation");
+
+      menuToggle?.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        navigation?.classList.toggle("is-open", !isOpen);
+      });
+
+      navigation?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navigation.classList.remove("is-open");
+          menuToggle?.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document
+        .querySelectorAll(
+          ".section-heading, .skill-card, .project-card, .article-card, .contact-card"
+        )
+        .forEach((element) => {
+          element.classList.add("reveal");
+          observer.observe(element);
+        });
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #080b10;
+        --surface: #101720;
+        --surface-light: #151f2b;
+        --border: #202c3a;
+        --text: #edf3fa;
+        --muted: #929eae;
+        --blue: #62aaff;
+        --font: "Manrope", sans-serif;
+        --mono: "DM Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.7;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(8, 11, 16, 0.92);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-container {
+        height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 18px;
+      }
+
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        background: var(--blue);
+        color: #08111d;
+        border-radius: 9px;
+        font-family: var(--mono);
+        font-size: 14px;
+      }
+
+      .logo-name span {
+        color: var(--blue);
+      }
+
+      .navigation {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .navigation a:hover,
+      .hero-socials a:hover {
+        color: var(--blue);
+      }
+
+      .navigation .nav-contact {
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 9px 16px;
+        border-radius: 6px;
+      }
+
+      .nav-contact span {
+        color: var(--blue);
+      }
+
+      .menu-toggle {
+        display: none;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .hero {
+        min-height: 690px;
+        padding: 105px 0 25px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 60px;
+      }
+
+      .availability {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 13px;
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        color: var(--muted);
+        font: 10px var(--mono);
+        letter-spacing: 1px;
+        margin-bottom: 40px;
+      }
+
+      .status-dot,
+      .visual-dot {
+        width: 7px;
+        height: 7px;
+        background: #69d6a1;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #69d6a1;
+      }
+
+      .eyebrow,
+      .section-number {
+        color: var(--blue);
+        font: 11px var(--mono);
+        letter-spacing: 2px;
+      }
+
+      .hero h1 {
+        font-size: clamp(56px, 8vw, 92px);
+        line-height: 1.02;
+        letter-spacing: -5px;
+        margin: 15px 0 20px;
+        font-weight: 800;
+      }
+
+      .hero h1 span,
+      .section-heading h2 span,
+      .contact-card h2 span {
+        color: var(--blue);
+      }
+
+      .hero h2 {
+        font-size: 21px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+
+      .hero-description,
+      .about-details p,
+      .section-description {
+        color: var(--muted);
+        font-size: 14px;
+        max-width: 520px;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 13px 19px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        transition: 0.25s;
+      }
+
+      .button-primary {
+        background: var(--blue);
+        color: #07111d;
+      }
+
+      .button-primary:hover {
+        background: #8bc2ff;
+        transform: translateY(-3px);
+      }
+
+      .button-secondary {
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .button-secondary:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+
+      .hero-socials {
+        display: flex;
+        gap: 14px;
+        margin-top: 42px;
+        font: 11px var(--mono);
+        color: var(--muted);
+      }
+
+      .social-separator {
+        color: #455365;
+      }
+
+      .hero-visual {
+        min-height: 420px;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+
+      .visual-grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0.2;
+        background-image: linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 35px 35px;
+        mask-image: radial-gradient(ellipse, black, transparent 70%);
+      }
+
+      .visual-card {
+        width: min(360px, 90%);
+        min-height: 330px;
+        position: relative;
+        z-index: 1;
+        background: linear-gradient(145deg, #172434, #0c121b);
+        border: 1px solid #2a4058;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+      }
+
+      .visual-top {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font: 10px var(--mono);
+      }
+
+      .monogram {
+        font-size: 130px;
+        font-weight: 800;
+        line-height: 1.5;
+        text-align: center;
+        letter-spacing: -10px;
+        color: var(--blue);
+        text-shadow: 0 0 50px rgba(98, 170, 255, 0.18);
+      }
+
+      .visual-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+      }
+
+      .visual-bottom div {
+        display: grid;
+        gap: 5px;
+      }
+
+      .visual-label {
+        color: var(--muted);
+        font: 9px var(--mono);
+      }
+
+      .visual-bottom strong {
+        font-size: 11px;
+      }
+
+      .floating-tag {
+        position: absolute;
+        z-index: 2;
+        background: #172434;
+        border: 1px solid #2a4058;
+        border-radius: 5px;
+        padding: 9px 12px;
+        color: var(--blue);
+        font: 9px var(--mono);
+        letter-spacing: 1px;
+      }
+
+      .tag-one {
+        top: 50px;
+        left: 0;
+      }
+
+      .tag-two {
+        right: 0;
+        top: 145px;
+      }
+
+      .tag-three {
+        bottom: 35px;
+        left: 20px;
+      }
+
+      .hero-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        border-top: 1px solid var(--border);
+        margin-top: 85px;
+        padding-top: 18px;
+        color: var(--muted);
+        font: 9px var(--mono);
+        letter-spacing: 1px;
+      }
+
+      .hero-footer a {
+        color: var(--blue);
+      }
+
+      .section {
+        padding: 110px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.055);
+      }
+
+      .section-heading {
+        margin-bottom: 50px;
+      }
+
+      .section-heading h2,
+      .contact-card h2 {
+        font-size: clamp(34px, 5vw, 53px);
+        line-height: 1.2;
+        letter-spacing: -2px;
+        margin-top: 18px;
+      }
+
+      .section-description {
+        margin-top: 18px;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+
+      .large-text {
+        font-size: 23px;
+        line-height: 1.65;
+        font-weight: 500;
+      }
+
+      .large-text strong {
+        color: var(--blue);
+      }
+
+      .about-details p {
+        margin-bottom: 17px;
+      }
+
+      .text-link {
+        display: inline-flex;
+        gap: 12px;
+        margin-top: 10px;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 13px;
+      }
+
+      .skill-card {
+        min-height: 155px;
+        position: relative;
+        padding: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        transition: 0.25s;
+      }
+
+      .skill-card:hover,
+      .article-card:hover {
+        border-color: var(--blue);
+        transform: translateY(-4px);
+      }
+
+      .skill-index {
+        color: var(--blue);
+        font: 10px var(--mono);
+      }
+
+      .skill-card h3 {
+        font-size: 14px;
+        margin-top: 24px;
+      }
+
+      .skill-card p {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .skill-arrow {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: var(--muted);
+      }
+
+      .projects-list {
+        border-top: 1px solid var(--border);
+      }
+
+      .project-card {
+        display: grid;
+        grid-template-columns: 65px 1fr 30px;
+        gap: 25px;
+        align-items: start;
+        padding: 32px 15px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.25s;
+      }
+
+      .project-card:hover {
+        background: rgba(98, 170, 255, 0.035);
+      }
+
+      .project-number {
+        color: var(--blue);
+        font: 12px var(--mono);
+        padding-top: 4px;
+      }
+
+      .project-category,
+      .article-meta {
+        color: var(--blue);
+        font: 9px var(--mono);
+        letter-spacing: 1px;
+      }
+
+      .project-content h3 {
+        font-size: 23px;
+        margin: 8px 0;
+      }
+
+      .project-content p,
+      .article-card p {
+        max-width: 690px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .tags span {
+        padding: 5px 9px;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        color: var(--muted);
+        font: 9px var(--mono);
+      }
+
+      .project-icon {
+        color: var(--blue);
+        font-size: 20px;
+      }
+
+      .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+
+      .article-card {
+        position: relative;
+        min-height: 290px;
+        padding: 24px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        transition: 0.25s;
+      }
+
+      .article-meta {
+        display: grid;
+        gap: 7px;
+      }
+
+      .article-meta span:last-child {
+        color: var(--muted);
+      }
+
+      .article-number {
+        margin-top: 35px;
+        color: #263b52;
+        font: 38px var(--mono);
+      }
+
+      .article-card h3 {
+        font-size: 17px;
+        line-height: 1.5;
+        margin: 10px 0;
+      }
+
+      .article-card p {
+        font-size: 11px;
+      }
+
+      .article-link {
+        display: inline-block;
+        margin-top: 22px;
+        color: var(--blue);
+        font: 9px var(--mono);
+        letter-spacing: 1px;
+      }
+
+      .contact-card {
+        padding: 65px;
+        background: radial-gradient(ellipse at 90% 10%, #182b42, transparent 55%),
+          var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+
+      .contact-card p {
+        color: var(--muted);
+        max-width: 530px;
+        margin-top: 20px;
+        font-size: 13px;
+      }
+
+      .email-display a {
+        color: var(--blue);
+      }
+
+      .email-display a:hover {
+        text-decoration: underline;
+      }
+
+      .footer {
+        padding: 25px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer p,
+      .footer-content > a:last-child {
+        color: var(--muted);
+        font: 9px var(--mono);
+      }
+
+      .footer-content > a:last-child:hover {
+        color: var(--blue);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 850px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-visual {
+          min-height: 380px;
+        }
+
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .articles-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .about-grid {
+          gap: 35px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          width: min(100% - 34px, 1120px);
+        }
+
+        .nav-container {
+          height: 68px;
+        }
+
+        .menu-toggle {
+          display: grid;
+          gap: 6px;
+          padding: 10px;
+        }
+
+        .menu-toggle span {
+          display: block;
+          width: 23px;
+          height: 2px;
+          background: var(--text);
+        }
+
+        .navigation {
+          display: none;
+          position: absolute;
+          top: 68px;
+          left: 0;
+          right: 0;
+          padding: 25px;
+          background: #0c121b;
+          border-bottom: 1px solid var(--border);
+          flex-direction: column;
+          align-items: stretch;
+          gap: 20px;
+        }
+
+        .navigation.is-open {
+          display: flex;
+        }
+
+        .hero {
+          padding-top: 75px;
+        }
+
+        .hero h1 {
+          letter-spacing: -3px;
+        }
+
+        .availability {
+          font-size: 8px;
+          margin-bottom: 30px;
+        }
+
+        .hero-visual {
+          min-height: 340px;
+        }
+
+        .visual-card {
+          min-height: 280px;
+        }
+
+        .monogram {
+          font-size: 105px;
+        }
+
+        .floating-tag {
+          font-size: 8px;
+        }
+
+        .hero-footer {
+          flex-wrap: wrap;
+          margin-top: 50px;
+        }
+
+        .section {
+          padding: 75px 0;
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+
+        .large-text {
+          font-size: 19px;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 9px;
+        }
+
+        .skill-card {
+          min-height: 145px;
+          padding: 15px;
+        }
+
+        .skill-card h3 {
+          font-size: 12px;
+        }
+
+        .project-card {
+          grid-template-columns: 35px 1fr 15px;
+          gap: 10px;
+          padding: 25px 5px;
+        }
+
+        .project-content h3 {
+          font-size: 18px;
+        }
+
+        .articles-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .article-card {
+          min-height: 250px;
+        }
+
+        .contact-card {
+          padding: 30px 22px;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </body>
+</html>
