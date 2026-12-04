@@ -1,6 +1,8 @@
 
+
 ---
 const email = "lakehalmohamed251@gmail.com";
+const base = import.meta.env.BASE_URL;
 
 const projects = [
   {
@@ -61,6 +63,15 @@ const articles = [
     description:
       "Étude des interfaces réseau, du routage et des règles de filtrage dans un environnement de laboratoire.",
     number: "03",
+  },
+  {
+    category: "CYBERSECURITY",
+    date: "DIGITAL FORENSICS",
+    title: "TryHackMe – Memory Forensics",
+    description:
+      "Analyse d'une capture mémoire Windows avec Volatility 3 sous Kali Linux : extraction d'empreintes, recherche de fichiers et investigation TrueCrypt.",
+    number: "04",
+    href: `${base}blog/memory-forensics/`,
   },
 ];
 
@@ -303,7 +314,7 @@ const skills = [
 
           <div class="articles-grid">
             {articles.map((article) => (
-              <article class="article-card">
+              <article class={`article-card ${article.href ? "article-card-link" : ""}`}>
                 <div class="article-meta">
                   <span>{article.category}</span>
                   <span>{article.date}</span>
@@ -311,7 +322,16 @@ const skills = [
                 <div class="article-number">{article.number}</div>
                 <h3>{article.title}</h3>
                 <p>{article.description}</p>
-                <span class="article-link">ARTICLE / DOCUMENTATION</span>
+                <span class="article-link">
+                  {article.href ? "LIRE LE WRITE-UP ↗" : "ARTICLE / DOCUMENTATION"}
+                </span>
+                {article.href && (
+                  <a
+                    class="article-overlay"
+                    href={article.href}
+                    aria-label={`Lire ${article.title}`}
+                  ></a>
+                )}
               </article>
             ))}
           </div>
@@ -920,6 +940,17 @@ const skills = [
         transition: 0.25s;
       }
 
+      .article-card-link {
+        cursor: pointer;
+      }
+
+      .article-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: 7px;
+      }
+
       .article-meta {
         display: grid;
         gap: 7px;
@@ -1177,3 +1208,4 @@ const skills = [
     </style>
   </body>
 </html>
+

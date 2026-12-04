@@ -1,0 +1,235 @@
+
+---
+const base = import.meta.env.BASE_URL;
+const homeUrl = base;
+---
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Write-up TryHackMe Memory Forensics : analyse mémoire Windows avec Volatility 3 sous Kali Linux." />
+  <title>Memory Forensics – Mohamed Lakehal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --panel: #111c30;
+      --text: #e5edf8;
+      --muted: #a8b6ca;
+      --accent: #55c5bd;
+      --border: #26364e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+    header, main, footer {
+      width: min(920px, 92%);
+      margin: auto;
+    }
+    header { padding: 42px 0 24px; }
+    a { color: var(--accent); }
+    .back { text-decoration: none; }
+    .tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--accent);
+      font-size: .85rem;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; }
+    h2 { margin-top: 42px; color: var(--accent); }
+    h3 { margin-top: 26px; }
+    .intro, section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 18px 0;
+    }
+    .muted { color: var(--muted); }
+    code {
+      color: #9ce6d9;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      padding: 17px;
+      border-radius: 10px;
+      background: #070d18;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    pre code { color: #d5e5f5; }
+    .result {
+      border-left: 3px solid var(--accent);
+      padding: 10px 16px;
+      background: #0b1726;
+      margin: 18px 0;
+    }
+    footer { padding: 30px 0 45px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href={homeUrl}>← Retour au portfolio</a>
+    <p><span class="tag">Cybersécurité · Digital Forensics</span></p>
+    <h1>TryHackMe – Memory Forensics</h1>
+    <p class="muted">Analyse d'une capture mémoire Windows avec Volatility 3 sous Kali Linux.</p>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h2>Présentation du laboratoire</h2>
+      <p>
+        L'objectif de ce laboratoire est d'analyser une capture de la mémoire vive
+        Windows afin d'identifier des informations utiles à une investigation
+        numérique : empreintes de mots de passe, fichiers présents en mémoire
+        et données liées à un logiciel de chiffrement.
+      </p>
+      <p><strong>Outil principal :</strong> Volatility 3</p>
+      <p><strong>Environnement :</strong> Kali Linux</p>
+    </div>
+
+    <section>
+      <h2>1. Préparation de l'environnement</h2>
+      <p>Les captures mémoire utilisées étaient stockées dans :</p>
+      <pre><code>/media/sf_partage_ff/</code></pre>
+      <p>Principaux fichiers :</p>
+      <ul>
+        <li><code>Snapshot6_1609157562389.vmem</code></li>
+        <li><code>Snapshot14_1609164553061.vmem</code></li>
+        <li><code>Snapshot19_1609159453792.vmem</code></li>
+      </ul>
+      <p>Commande générale avec les symboles locaux :</p>
+      <pre><code>vol --offline -s ~/volatility-symbols \
+-f /chemin/vers/fichier.vmem \
+PLUGIN</code></pre>
+    </section>
+
+    <section>
+      <h2>2. Task 1 – Introduction</h2>
+      <p>
+        Cette première tâche présente les principes fondamentaux de l'analyse
+        mémoire et le rôle de Volatility. Une capture mémoire peut contenir
+        des informations sur les processus, les sessions et l'activité du système
+        qui ne sont pas nécessairement disponibles sur le disque.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Task 2 – Login</h2>
+      <h3>Extraction des empreintes</h3>
+      <p>
+        Le plugin <code>windows.registry.hashdump</code> permet d'extraire
+        les empreintes de comptes Windows depuis les données de registre
+        présentes dans la capture mémoire.
+      </p>
+      <pre><code>vol -f Snapshot6_1609157562389.vmem \
+windows.registry.hashdump</code></pre>
+      <h3>Recherche du mot de passe</h3>
+      <p>
+        John the Ripper a été utilisé pour tenter de retrouver le mot de passe
+        à partir de son empreinte NT et d'une liste de mots.
+      </p>
+      <pre><code>john --format=NT \
+--wordlist=/usr/share/wordlists/rockyou.txt \
+hashes.txt</code></pre>
+      <div class="result">
+        <strong>Réponse indiquée dans le write-up :</strong>
+        <code>charmander999</code>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Task 3 – What did John write?</h2>
+      <h3>Recherche des fichiers en mémoire</h3>
+      <p>
+        Le plugin <code>windows.filescan</code> permet de rechercher les objets
+        fichiers présents dans la mémoire.
+      </p>
+      <pre><code>vol --offline -s ~/volatility-symbols \
+-f /media/sf_partage_ff/Snapshot19_1609159453792.vmem \
+windows.filescan</code></pre>
+      <p>Filtrage des résultats :</p>
+      <pre><code>vol --offline -s ~/volatility-symbols \
+-f /media/sf_partage_ff/Snapshot19_1609159453792.vmem \
+windows.filescan | grep -iE 'txt|john|note'</code></pre>
+      <p>
+        Le fichier <code>test.txt</code> a été identifié à l'adresse
+        <code>0x2f35f430</code>.
+      </p>
+      <h3>Extraction et lecture du fichier</h3>
+      <pre><code>vol --offline -s ~/volatility-symbols \
+-f /media/sf_partage_ff/Snapshot19_1609159453792.vmem \
+windows.dumpfiles --physaddr 0x2f35f430</code></pre>
+      <p>Lecture du fichier extrait :</p>
+      <pre><code>cat file.0x2f35f430.0xfa80051a3880.DataSectionObject.test.txt.dat</code></pre>
+      <div class="result">
+        <strong>Contenu retrouvé :</strong>
+        <code>THM&#123;You_found_me&#125;</code>
+        <br />
+        <strong>Réponse indiquée :</strong>
+        <code>You_found_me</code>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Task 4 – TrueCrypt</h2>
+      <p>
+        Cette tâche consiste à rechercher une phrase de passe TrueCrypt
+        potentiellement conservée dans la mémoire vive.
+      </p>
+      <h3>Recherche du plugin</h3>
+      <pre><code>vol --offline -s ~/volatility-symbols -h | grep -i truecrypt</code></pre>
+      <p>Plugin identifié : <code>windows.truecrypt.Passphrase</code>.</p>
+      <h3>Première tentative avec Snapshot19</h3>
+      <pre><code>vol --offline -s ~/volatility-symbols \
+-f /media/sf_partage_ff/Snapshot19_1609159453792.vmem \
+windows.truecrypt.Passphrase</code></pre>
+      <p>
+        Cette tentative n'a pas abouti : le module TrueCrypt n'a pas été trouvé
+        dans cette capture mémoire.
+      </p>
+      <h3>Analyse avec Snapshot14</h3>
+      <pre><code>vol --offline -s ~/volatility-symbols \
+-f /media/sf_partage_ff/Snapshot14_1609164553061.vmem \
+windows.truecrypt.Passphrase</code></pre>
+      <div class="result">
+        <strong>Réponse attendue indiquée dans le write-up :</strong>
+        <code>forgetmenot</code>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Conclusion</h2>
+      <p>
+        Ce laboratoire m'a permis de mettre en pratique les bases de l'analyse
+        mémoire Windows avec Volatility 3. J'ai étudié l'extraction d'empreintes,
+        la recherche et l'extraction de fichiers en mémoire, ainsi que la recherche
+        de données associées à un logiciel de chiffrement.
+      </p>
+      <p><strong>Compétences pratiquées :</strong></p>
+      <ul>
+        <li>Utilisation de Volatility 3 sous Kali Linux</li>
+        <li>Analyse d'une capture mémoire Windows au format VMEM</li>
+        <li>Recherche et extraction de fichiers en mémoire</li>
+        <li>Utilisation de John the Ripper pour l'audit de mots de passe</li>
+        <li>Investigation numérique et documentation des résultats</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mohamed Lakehal – Ingénieur Infrastructure</p>
+    <a href={homeUrl}>Retour au portfolio</a>
+  </footer>
+</body>
+</html>
